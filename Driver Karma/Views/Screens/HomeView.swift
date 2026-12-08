@@ -96,8 +96,12 @@ struct HomeView: View {
                         .padding(EdgeInsets(top: 5, leading: 0, bottom: 5, trailing: 0))
                     }
                     .buttonStyle(.plain)
+                    .listRowBackground(Color(.secondarySystemBackground))
                     Button("Drive History", action: onOpenHistory)
-                }.scrollDisabled(true)
+                        .listRowBackground(Color(.secondarySystemBackground))
+                }
+                .scrollContentBackground(.hidden)
+                .scrollDisabled(true)
             } else {
                 VStack(spacing: 8) {
                     Image(systemName: "car.side")
