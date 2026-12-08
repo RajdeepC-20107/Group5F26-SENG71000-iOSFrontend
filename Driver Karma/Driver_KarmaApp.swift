@@ -9,14 +9,13 @@ import SwiftUI
 
 @main
 struct Driver_KarmaApp: App {
+    @StateObject private var recorder = LocationRecordingDelegate()
+    @StateObject private var live = LiveDriveState()
+
     var body: some Scene {
         WindowGroup {
-            RootView(
-                profile: .preview,
-                overallScore: 87,
-                lastSession: .preview,
-                live: .preview
-            )
+            RootView(live: live)
+                .environmentObject(recorder)
         }
     }
 }

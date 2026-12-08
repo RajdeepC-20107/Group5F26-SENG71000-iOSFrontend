@@ -3,15 +3,20 @@ import SwiftUI
 struct ProfileView: View {
     @State private var draft: DriverProfile
     @State private var showResetConfirmation = false
+    @State private var showLogotConfirmation = false
     var onSave: (DriverProfile) -> Void
     var onResetPassword: () -> Void
+    var onLogout: () -> Void
 
     init(profile: DriverProfile,
          onSave: @escaping (DriverProfile) -> Void,
-         onResetPassword: @escaping () -> Void) {
+         onResetPassword: @escaping () -> Void,
+         onLogout: @escaping () -> Void
+    ) {
         _draft = State(initialValue: profile)
         self.onSave = onSave
         self.onResetPassword = onResetPassword
+        self.onLogout = onLogout
     }
 
     var body: some View {
@@ -34,6 +39,9 @@ struct ProfileView: View {
                 Button("Reset password") {
                     showResetConfirmation = true
                 }
+                Button("Logout", role: .destructive) {
+                    onLogout()
+                }
             }
         }
         .navigationTitle("Profile")
@@ -48,6 +56,12 @@ struct ProfileView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("We'll email a reset link to \(draft.email).")
+        }
+        .alert("Confirm logout", isPresented: $showResetConfirmation) {
+            Button("Logout", role: .destructive) { onLogout() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Do you really want to log out?")
         }
     }
 }

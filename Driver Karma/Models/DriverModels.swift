@@ -1,5 +1,6 @@
 import Foundation
 import MapKit
+import Combine
 
 struct DriverProfile {
     var fullName: String
@@ -10,6 +11,7 @@ struct DriverProfile {
 struct DrivingEvent: Identifiable, Equatable {
     enum Kind: String {
         case hardBraking = "Hard braking"
+        case hardAcceleration = "Hard acceleration"
         case speeding = "Speeding"
         case nightDriving = "Night Driving"
         case poorWeather = "Driving in Poor Weather"
@@ -17,6 +19,7 @@ struct DrivingEvent: Identifiable, Equatable {
         var symbol: String {
             switch self {
             case .hardBraking: return "exclamationmark.octagon.fill"
+            case .hardAcceleration: return "arrow.up.circle.fill"
             case .speeding: return "speedometer"
             case .nightDriving: return "moon.circle.fill"
             case .poorWeather: return "cloud.drizzle.circle.fill"
@@ -30,20 +33,23 @@ struct DrivingEvent: Identifiable, Equatable {
 }
 
 struct DriveSession: Identifiable {
-    let id = UUID()
+    let id: Int
+    let trackID: Int?
     let date: Date
     let duration: TimeInterval
     let distanceKm: Double
     let score: Int
     let track: [CLLocationCoordinate2D]
     let events: [DrivingEvent]
+    let scoringNotes: String?
+    let trackObject: String?
 }
 
-struct LiveDriveState {
-    var elapsed: TimeInterval
-    var speedKmh: Int
-    var speedLimitKmh: Int?
-    var coordinate: CLLocationCoordinate2D
+class LiveDriveState: ObservableObject {
+    @Published var elapsed: TimeInterval = 0
+    @Published var speedKmh: Int = 0
+    @Published var speedLimitKmh: Int?
+    @Published var coordinate: CLLocationCoordinate2D?
 }
 
 extension DriverProfile {
@@ -56,6 +62,8 @@ extension DriverProfile {
 
 extension DriveSession {
     static let preview = DriveSession(
+        id: 1,
+        trackID: 1,
         date: Date().addingTimeInterval(-3 * 3600),
         duration: 28 * 60 + 14,
         distanceKm: 18.6,
@@ -63,19 +71,13 @@ extension DriveSession {
         track: CLLocationCoordinate2D.previewTrack,
         events: [
             DrivingEvent(kind: .hardBraking, count: 2),
+            DrivingEvent(kind: .hardAcceleration, count: 0),
             DrivingEvent(kind: .speeding, count: 1),
             DrivingEvent(kind: .nightDriving, count: 3),
             DrivingEvent(kind: .poorWeather, count: 0)
-        ]
-    )
-}
-
-extension LiveDriveState {
-    static let preview = LiveDriveState(
-        elapsed: 754,
-        speedKmh: 62,
-        speedLimitKmh: 60,
-        coordinate: CLLocationCoordinate2D(latitude: 43.4643, longitude: -80.5204)
+        ],
+        scoringNotes: nil,
+        trackObject: nil
     )
 }
 
@@ -87,4 +89,9 @@ extension CLLocationCoordinate2D {
             longitude: -80.5449 + 0.03 * t + 0.004 * sin(t * 6)
         )
     }
+}
+
+
+extension LiveDriveState {
+    static var preview: LiveDriveState { LiveDriveState() }
 }

@@ -1,10 +1,17 @@
 import SwiftUI
+import CoreLocation
 
 struct SessionDetailView: View {
     let session: DriveSession
+    @ObservedObject var viewModel: DriverKarmaViewModel
     var onSubmitAppeal: (String) -> Void
 
     @State private var showAppeal = false
+
+    private var displayedTrack: [CLLocationCoordinate2D] {
+        let downloaded = viewModel.track(for: session.id)
+        return downloaded.count > 1 ? downloaded : session.track
+    }
 
     var body: some View {
         ScrollView {
@@ -15,16 +22,47 @@ struct SessionDetailView: View {
 
                 HStack(spacing: 12) {
                     StatTile(title: "Distance",
-                             value: String(format: "%.1f km", session.distanceKm))
+                             value: session.distanceKm > 0 ? String(format: "%.1f km", session.distanceKm) : "—")
                     StatTile(title: "Duration", value: session.duration.clock)
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("GPS track")
                         .font(.headline)
-                    TrackMapView(track: session.track)
-                        .frame(height: 240)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                    if viewModel.isLoadingTrack(session.id) {
+                        ProgressView("Loading GPS track…")
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 240)
+                    } else if displayedTrack.count > 1 {
+                        TrackMapView(track: displayedTrack)
+                            .frame(height: 240)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                    } else {
+                        VStack(spacing: 10) {
+                            Image(systemName: "point.topleft.down.curvedto.point.bottomright.up")
+                                .font(.largeTitle)
+                                .foregroundStyle(.secondary)
+                            Text("Track Unavailable")
+                                .font(.headline)
+                            Text("A GPS track could not be loaded for this drive.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 200)
+                    }
+                }
+
+                if let notes = session.scoringNotes, !notes.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Scoring notes")
+                            .font(.headline)
+                        Text(notes)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding()
+                            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -66,6 +104,9 @@ struct SessionDetailView: View {
         }
         .navigationTitle(session.date.formatted(date: .abbreviated, time: .shortened))
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            viewModel.loadTrack(for: session)
+        }
         .sheet(isPresented: $showAppeal) {
             AppealSheet { reason in
                 onSubmitAppeal(reason)

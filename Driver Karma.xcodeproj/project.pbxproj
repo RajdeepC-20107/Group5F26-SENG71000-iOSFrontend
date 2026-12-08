@@ -15,7 +15,6 @@
 		3A52E17C307187670073B36E /* Driver_KarmaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A52E17B307187670073B36E /* Driver_KarmaUITestsLaunchTests.swift */; };
 		3ACC70153099917200938694 /* TimeIntervalExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC70093099917100938694 /* TimeIntervalExtensions.swift */; };
 		3ACC70163099917200938694 /* IntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC700A3099917100938694 /* IntExtensions.swift */; };
-		3ACC70173099917200938694 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3ACC700C3099917100938694 /* Preview Assets.xcassets */; };
 		3ACC70183099917200938694 /* ScoreRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC70103099917100938694 /* ScoreRing.swift */; };
 		3ACC70193099917200938694 /* TrackMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC70113099917100938694 /* TrackMapView.swift */; };
 		3ACC701A3099917200938694 /* StatTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC70123099917100938694 /* StatTile.swift */; };
@@ -27,6 +26,17 @@
 		3ACC7026309991A700938694 /* AppealSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC7023309991A600938694 /* AppealSheet.swift */; };
 		3ACC7027309991A700938694 /* RecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC7024309991A700938694 /* RecordingView.swift */; };
 		3ACC7029309991EA00938694 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC7028309991EA00938694 /* RootView.swift */; };
+		3AD0351330C79B6C00F14A2C /* GetTrackURLMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0350A30C79B6C00F14A2C /* GetTrackURLMethod.swift */; };
+		3AD0351430C79B6C00F14A2C /* GPXCoordinateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0350B30C79B6C00F14A2C /* GPXCoordinateParser.swift */; };
+		3AD0351530C79B6C00F14A2C /* GetScoresMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0350C30C79B6C00F14A2C /* GetScoresMethod.swift */; };
+		3AD0351630C79B6C00F14A2C /* PendingDriveUploadStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0350D30C79B6C00F14A2C /* PendingDriveUploadStore.swift */; };
+		3AD0351730C79B6C00F14A2C /* UploadDriveMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0350E30C79B6C00F14A2C /* UploadDriveMethod.swift */; };
+		3AD0351830C79B6C00F14A2C /* DriverKarmaViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0350F30C79B6C00F14A2C /* DriverKarmaViewModel.swift */; };
+		3AD0351930C79B6C00F14A2C /* LoginMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0351030C79B6C00F14A2C /* LoginMethod.swift */; };
+		3AD0351A30C79B6C00F14A2C /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0351130C79B6C00F14A2C /* APIError.swift */; };
+		3AD0351B30C79B6C00F14A2C /* APIHTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0351230C79B6C00F14A2C /* APIHTTPClient.swift */; };
+		3AD0351D30C7B03900F14A2C /* DriveHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0351C30C7B03900F14A2C /* DriveHistoryView.swift */; };
+		3AE9DCF930A8184A000D3A81 /* LocationRecordingDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE9DCF830A8184A000D3A81 /* LocationRecordingDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -70,6 +80,18 @@
 		3ACC7023309991A600938694 /* AppealSheet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppealSheet.swift; sourceTree = "<group>"; };
 		3ACC7024309991A700938694 /* RecordingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingView.swift; sourceTree = "<group>"; };
 		3ACC7028309991EA00938694 /* RootView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		3AD0350A30C79B6C00F14A2C /* GetTrackURLMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetTrackURLMethod.swift; sourceTree = "<group>"; };
+		3AD0350B30C79B6C00F14A2C /* GPXCoordinateParser.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GPXCoordinateParser.swift; sourceTree = "<group>"; };
+		3AD0350C30C79B6C00F14A2C /* GetScoresMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetScoresMethod.swift; sourceTree = "<group>"; };
+		3AD0350D30C79B6C00F14A2C /* PendingDriveUploadStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PendingDriveUploadStore.swift; sourceTree = "<group>"; };
+		3AD0350E30C79B6C00F14A2C /* UploadDriveMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UploadDriveMethod.swift; sourceTree = "<group>"; };
+		3AD0350F30C79B6C00F14A2C /* DriverKarmaViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DriverKarmaViewModel.swift; sourceTree = "<group>"; };
+		3AD0351030C79B6C00F14A2C /* LoginMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoginMethod.swift; sourceTree = "<group>"; };
+		3AD0351130C79B6C00F14A2C /* APIError.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		3AD0351230C79B6C00F14A2C /* APIHTTPClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = APIHTTPClient.swift; sourceTree = "<group>"; };
+		3AD0351C30C7B03900F14A2C /* DriveHistoryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DriveHistoryView.swift; sourceTree = "<group>"; };
+		3AE9DCF730A8171D000D3A81 /* Driver-Karma-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Driver-Karma-Info.plist"; sourceTree = SOURCE_ROOT; };
+		3AE9DCF830A8184A000D3A81 /* LocationRecordingDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationRecordingDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +122,7 @@
 		3A52E152307187650073B36E = {
 			isa = PBXGroup;
 			children = (
+				3AD0350930C79B5A00F14A2C /* API */,
 				3ACC70133099917100938694 /* Models */,
 				3ACC700B3099917100938694 /* Preview Content */,
 				3ACC70083099917100938694 /* Utils */,
@@ -124,6 +147,8 @@
 		3A52E15D307187650073B36E /* Driver Karma */ = {
 			isa = PBXGroup;
 			children = (
+				3AE9DCF830A8184A000D3A81 /* LocationRecordingDelegate.swift */,
+				3AE9DCF730A8171D000D3A81 /* Driver-Karma-Info.plist */,
 				3A52E15E307187650073B36E /* Driver_KarmaApp.swift */,
 				3A52E162307187670073B36E /* Assets.xcassets */,
 				3A52E164307187670073B36E /* Preview Content */,
@@ -178,6 +203,7 @@
 		3ACC700D3099917100938694 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				3AD0350F30C79B6C00F14A2C /* DriverKarmaViewModel.swift */,
 				3ACC700E3099917100938694 /* Screens */,
 				3ACC700F3099917100938694 /* Components */,
 			);
@@ -190,6 +216,7 @@
 			children = (
 				3ACC7028309991EA00938694 /* RootView.swift */,
 				3ACC7023309991A600938694 /* AppealSheet.swift */,
+				3AD0351C30C7B03900F14A2C /* DriveHistoryView.swift */,
 				3ACC701E3099919500938694 /* HomeView.swift */,
 				3ACC701C3099919500938694 /* LoginView.swift */,
 				3ACC701D3099919500938694 /* ProfileView.swift */,
@@ -216,6 +243,21 @@
 			);
 			name = Models;
 			path = "Driver Karma/Models";
+			sourceTree = "<group>";
+		};
+		3AD0350930C79B5A00F14A2C /* API */ = {
+			isa = PBXGroup;
+			children = (
+				3AD0351130C79B6C00F14A2C /* APIError.swift */,
+				3AD0351230C79B6C00F14A2C /* APIHTTPClient.swift */,
+				3AD0350C30C79B6C00F14A2C /* GetScoresMethod.swift */,
+				3AD0350A30C79B6C00F14A2C /* GetTrackURLMethod.swift */,
+				3AD0350B30C79B6C00F14A2C /* GPXCoordinateParser.swift */,
+				3AD0351030C79B6C00F14A2C /* LoginMethod.swift */,
+				3AD0350D30C79B6C00F14A2C /* PendingDriveUploadStore.swift */,
+				3AD0350E30C79B6C00F14A2C /* UploadDriveMethod.swift */,
+			);
+			path = API;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -323,7 +365,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				3A52E166307187670073B36E /* Preview Assets.xcassets in Resources */,
-				3ACC70173099917200938694 /* Preview Assets.xcassets in Resources */,
 				3A52E163307187670073B36E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -351,18 +392,29 @@
 			files = (
 				3ACC70193099917200938694 /* TrackMapView.swift in Sources */,
 				3ACC70203099919500938694 /* ProfileView.swift in Sources */,
+				3AD0351930C79B6C00F14A2C /* LoginMethod.swift in Sources */,
+				3AD0351530C79B6C00F14A2C /* GetScoresMethod.swift in Sources */,
 				3ACC70163099917200938694 /* IntExtensions.swift in Sources */,
 				3ACC7025309991A700938694 /* SessionDetailView.swift in Sources */,
+				3AD0351630C79B6C00F14A2C /* PendingDriveUploadStore.swift in Sources */,
 				3ACC7029309991EA00938694 /* RootView.swift in Sources */,
 				3ACC701F3099919500938694 /* LoginView.swift in Sources */,
 				3ACC70213099919500938694 /* HomeView.swift in Sources */,
 				3ACC701A3099917200938694 /* StatTile.swift in Sources */,
+				3AD0351A30C79B6C00F14A2C /* APIError.swift in Sources */,
 				3ACC70153099917200938694 /* TimeIntervalExtensions.swift in Sources */,
 				3ACC701B3099917200938694 /* DriverModels.swift in Sources */,
 				3ACC7027309991A700938694 /* RecordingView.swift in Sources */,
+				3AD0351B30C79B6C00F14A2C /* APIHTTPClient.swift in Sources */,
+				3AD0351330C79B6C00F14A2C /* GetTrackURLMethod.swift in Sources */,
 				3A52E15F307187650073B36E /* Driver_KarmaApp.swift in Sources */,
 				3ACC7026309991A700938694 /* AppealSheet.swift in Sources */,
+				3AD0351430C79B6C00F14A2C /* GPXCoordinateParser.swift in Sources */,
 				3ACC70183099917200938694 /* ScoreRing.swift in Sources */,
+				3AD0351D30C7B03900F14A2C /* DriveHistoryView.swift in Sources */,
+				3AD0351730C79B6C00F14A2C /* UploadDriveMethod.swift in Sources */,
+				3AD0351830C79B6C00F14A2C /* DriverKarmaViewModel.swift in Sources */,
+				3AE9DCF930A8184A000D3A81 /* LocationRecordingDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -451,7 +503,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -508,7 +560,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -529,7 +581,9 @@
 				DEVELOPMENT_TEAM = 99SH3BZSGQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Driver-Karma-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is used to record GPS tracks.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -560,7 +614,9 @@
 				DEVELOPMENT_TEAM = 99SH3BZSGQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Driver-Karma-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is used to record GPS tracks.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
