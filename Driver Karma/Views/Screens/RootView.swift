@@ -13,6 +13,16 @@ struct RootView: View {
 
     @State private var path: [Route] = []
     @State private var showRecording = false
+    
+    @ObservedObject private var launch = DriveLaunchCoordinator.shared
+    @Environment(\.scenePhase) private var scenePhase
+
+    private func consumeLaunchRequest() {
+        guard let t = launch.requestedAt else { return }
+        guard viewModel.isAuthenticated, !viewModel.isSubmittingDrive else { return }
+        launch.requestedAt = nil
+        if !showRecording && !recorder.state.isActive { showRecording = true }
+    }
 
     private var profile: DriverProfile {
         DriverProfile(fullName: viewModel.fullName, address: "", email: "")
@@ -72,6 +82,10 @@ struct RootView: View {
                 Text(viewModel.driveQueueError ?? "")
             }
         }
+        .onChange(of: launch.requestedAt) { _ in consumeLaunchRequest() }
+        .onChange(of: viewModel.isAuthenticated) { _ in consumeLaunchRequest() }
+        .onChange(of: viewModel.isSubmittingDrive) { _ in consumeLaunchRequest() }
+        .onChange(of: scenePhase) { _ in consumeLaunchRequest() }
     }
 
     private var authenticatedContent: some View {

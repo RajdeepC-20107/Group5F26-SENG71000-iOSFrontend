@@ -13,6 +13,7 @@
 		3A52E170307187670073B36E /* Driver_KarmaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A52E16F307187670073B36E /* Driver_KarmaTests.swift */; };
 		3A52E17A307187670073B36E /* Driver_KarmaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A52E179307187670073B36E /* Driver_KarmaUITests.swift */; };
 		3A52E17C307187670073B36E /* Driver_KarmaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A52E17B307187670073B36E /* Driver_KarmaUITestsLaunchTests.swift */; };
+		3AAA565F30C93E1C00057BD1 /* StartDriveIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AAA565E30C93E1C00057BD1 /* StartDriveIntent.swift */; };
 		3ACC70153099917200938694 /* TimeIntervalExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC70093099917100938694 /* TimeIntervalExtensions.swift */; };
 		3ACC70163099917200938694 /* IntExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC700A3099917100938694 /* IntExtensions.swift */; };
 		3ACC70183099917200938694 /* ScoreRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACC70103099917100938694 /* ScoreRing.swift */; };
@@ -66,6 +67,7 @@
 		3A52E175307187670073B36E /* Driver KarmaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Driver KarmaUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A52E179307187670073B36E /* Driver_KarmaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Driver_KarmaUITests.swift; sourceTree = "<group>"; };
 		3A52E17B307187670073B36E /* Driver_KarmaUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Driver_KarmaUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		3AAA565E30C93E1C00057BD1 /* StartDriveIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartDriveIntent.swift; sourceTree = "<group>"; };
 		3ACC70093099917100938694 /* TimeIntervalExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TimeIntervalExtensions.swift; sourceTree = "<group>"; };
 		3ACC700A3099917100938694 /* IntExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IntExtensions.swift; sourceTree = "<group>"; };
 		3ACC700C3099917100938694 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -147,6 +149,7 @@
 		3A52E15D307187650073B36E /* Driver Karma */ = {
 			isa = PBXGroup;
 			children = (
+				3AAA565E30C93E1C00057BD1 /* StartDriveIntent.swift */,
 				3AE9DCF830A8184A000D3A81 /* LocationRecordingDelegate.swift */,
 				3AE9DCF730A8171D000D3A81 /* Driver-Karma-Info.plist */,
 				3A52E15E307187650073B36E /* Driver_KarmaApp.swift */,
@@ -401,6 +404,7 @@
 				3ACC701F3099919500938694 /* LoginView.swift in Sources */,
 				3ACC70213099919500938694 /* HomeView.swift in Sources */,
 				3ACC701A3099917200938694 /* StatTile.swift in Sources */,
+				3AAA565F30C93E1C00057BD1 /* StartDriveIntent.swift in Sources */,
 				3AD0351A30C79B6C00F14A2C /* APIError.swift in Sources */,
 				3ACC70153099917200938694 /* TimeIntervalExtensions.swift in Sources */,
 				3ACC701B3099917200938694 /* DriverModels.swift in Sources */,
